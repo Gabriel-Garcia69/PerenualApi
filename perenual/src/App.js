@@ -11,7 +11,7 @@ function Plant() {
         setObtainingData(true);
 
         try {
-            const API_KEY = 'sk-DIAs6532876b0072f2567'; // Tu clave API
+            const API_KEY = process.env.REACT_APP_PERENUAL_API_KEY; // Defínela en un archivo .env
             const response = await axios.get(`https://perenual.com/api/pest-disease-list?key=${API_KEY}&q=${searchTerm}`);
 
             if (response.status !== 200) {
